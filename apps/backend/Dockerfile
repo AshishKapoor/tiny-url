@@ -19,7 +19,7 @@ RUN pnpm --filter backend build
 
 FROM base AS runtime
 ENV NODE_ENV=production
-ENV PORT=3000
+ENV PORT=3001
 WORKDIR /app
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY tsconfig.base.json ./
@@ -27,5 +27,5 @@ COPY tsconfig.json ./
 COPY apps/backend/package.json apps/backend/
 COPY --from=build /app/apps/backend/dist apps/backend/dist
 RUN pnpm install --frozen-lockfile --filter backend... --prod --ignore-scripts
-EXPOSE 3000
+EXPOSE 3001
 CMD ["node", "apps/backend/dist/index.js"]

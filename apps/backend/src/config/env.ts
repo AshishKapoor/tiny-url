@@ -7,7 +7,7 @@ const EnvSchema = z.object({
   NODE_ENV: z
     .enum(['development', 'test', 'production'])
     .default('development'),
-  PORT: z.coerce.number().int().positive().default(3000),
+  PORT: z.coerce.number().int().positive().default(3001),
   APP_BASE_URL: z.string().url().optional(),
   CORS_ORIGIN: z.string().optional(),
   BODY_LIMIT: z.string().default('1mb'),

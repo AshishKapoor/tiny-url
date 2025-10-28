@@ -51,8 +51,8 @@ Environment variables (load via `.env` in `apps/backend` or process env):
 | Variable                  | Default                              | Description                   |
 | ------------------------- | ------------------------------------ | ----------------------------- |
 | `NODE_ENV`                | `development`                        | Runtime environment           |
-| `PORT`                    | `3000`                               | API port                      |
-| `APP_BASE_URL`            | `http://localhost:3000`              | Public base URL for redirects |
+| `PORT`                    | `3001`                               | API port                      |
+| `APP_BASE_URL`            | `http://localhost:3001`              | Public base URL for redirects |
 | `CORS_ORIGIN`             | `*` (refined via `buildCorsOptions`) | Allowed origins               |
 | `BODY_LIMIT`              | `1mb`                                | JSON body size limit          |
 | `RATE_LIMIT_WINDOW_MS`    | `60000`                              | Rate limiter window           |
@@ -68,9 +68,9 @@ pnpm preview:frontend   # Preview built assets
 
 Key frontend env variable (set via `.env` or build arg):
 
-| Variable            | Default | Description                              |
-| ------------------- | ------- | ---------------------------------------- |
-| `VITE_API_BASE_URL` | `/api`  | API base path when making fetch requests |
+| Variable            | Default               | Description                                                                                                                                                                 |
+| ------------------- | --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `VITE_API_BASE_URL` | `/` (same-origin API) | Base URL used by the frontend HTTP client. Set to `http://localhost:3001` when developing against the backend directly, or leave as `/` to rely on the nginx reverse proxy. |
 
 ## Docker & deployment
 
@@ -91,8 +91,8 @@ This uses:
 docker compose up
 ```
 
-- Frontend available at <http://localhost:8080>
-- Backend runs on the internal network (`backend:3000`) and exposes health endpoint `/health`
+- Frontend available at <http://localhost:8081>
+- Backend runs on the internal network (`backend:3001`) and exposes health endpoint `/health`
 
 ### Production notes
 
